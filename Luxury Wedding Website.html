@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emma & Lucas | Wedding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           DESIGN TOKENS & RESET
+           ============================================ */
+        :root {
+            --cream: #FCFAF8;
+            --charcoal: #2D2D2D;
+            --burgundy: #800020;
+            --gold: #D4AF37;
+            --gold-light: rgba(212, 175, 55, 0.15);
+            --white: #FFFFFF;
+            --transition-smooth: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        /* ============================================
+           GLASSMORPHISM NAVBAR
+           ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: var(--transition-smooth);
+            border-bottom: 1px solid transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(252, 250, 248, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(45, 45, 45, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--white);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+        }
+
+        .navbar.scrolled .nav-logo {
+            color: var(--charcoal);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--white);
+            position: relative;
+            padding-bottom: 0.25rem;
+            transition: var(--transition-smooth);
+        }
+
+        .navbar.scrolled .nav-links a {
+            color: var(--charcoal);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.4s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            width: 25px;
+            height: 1.5px;
+            background: var(--white);
+            transition: var(--transition-smooth);
+        }
+
+        .navbar.scrolled .mobile-toggle span {
+            background: var(--charcoal);
+        }
+
+        /* ============================================
+           HERO SECTION WITH KEN BURNS
+           ============================================ */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--charcoal);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80') center/cover no-repeat;
+            animation: kenBurns 20s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(45, 45, 45, 0.4);
+            z-index: 1;
+        }
+
+        @keyframes kenBurns {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--white);
+            padding: 0 2rem;
+            max-width: 900px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            margin-bottom: 1.5rem;
+            display: block;
+            color: var(--gold);
+        }
+
+        .hero-names {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+
+        .hero-names span {
+            display: block;
+            font-style: italic;
+            font-weight: 300;
+            font-size: 0.5em;
+            margin: 0.5rem 0;
+            color: var(--gold);
+        }
+
+        /* F-Pattern Critical Info Strip */
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            margin: 2.5rem 0;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(212, 175, 55, 0.4);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 1.5rem 2rem;
+        }
+
+        .meta-item {
+            text-align: center;
+        }
+
+        .meta-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            opacity: 0.8;
+            margin-bottom: 0.25rem;
+        }
+
+        .meta-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 1rem 3rem;
+            background: var(--burgundy);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            border: 1px solid var(--burgundy);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .hero-cta:hover {
+            background: transparent;
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--gold);
+            stroke-width: 1;
+            fill: none;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* ============================================
+           SECTION UTILITIES
+           ============================================ */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--charcoal);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: rgba(45, 45, 45, 0.7);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* ============================================
+           COUNTDOWN - LUXURY WATCH STYLE
+           ============================================ */
+        .countdown-section {
+            background: var(--charcoal);
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .countdown-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .countdown-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .countdown-box {
+            text-align: center;
+            padding: 2rem;
+            min-width: 140px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            position: relative;
+            background: rgba(252, 250, 248, 0.03);
+        }
+
+        .countdown-box::before,
+        .countdown-box::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border: 1px solid var(--gold);
+            transition: var(--transition-smooth);
+        }
+
+        .countdown-box::before {
+            top: -1px;
+            left: -1px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .countdown-box::after {
+            bottom: -1px;
+            right: -1px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .countdown-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: var(--gold);
+            line-height: 1;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .countdown-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: rgba(252, 250, 248, 0.7);
+        }
+
+        /* ============================================
+           TIMELINE - GOLD THREAD
+           ============================================ */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--gold) 10%, var(--gold) 90%, transparent);
+            top: 0;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 4rem;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 2rem;
+            background: var(--white);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(45, 45, 45, 0.05);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+            margin-left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            margin-right: 0;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 2rem;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--cream);
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .timeline-date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .timeline-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.75rem;
+            color: var(--charcoal);
+        }
+
+        .timeline-text {
+            font-size: 0.9rem;
+            color: rgba(45, 45, 45, 0.8);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* ============================================
+           WEDDING PARTY
+           ============================================ */
+        .party-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .party-card {
+            position: relative;
+            overflow: hidden;
+            background: var(--white);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            transition: var(--transition-smooth);
+        }
+
+        .party-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(45, 45, 45, 0.1);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .party-image-wrap {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+        }
+
+        .party-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .party-card:hover .party-image-wrap img {
+            transform: scale(1.08);
+        }
+
+        .party-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 1.5rem 1.5rem;
+            background: linear-gradient(to top, rgba(45, 45, 45, 0.8), transparent);
+            color: var(--white);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .party-card:hover .party-overlay {
+            opacity: 1;
+        }
+
+        .party-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .party-name {
+            font-size: 1.4rem;
+            margin-bottom: 0.25rem;
+            color: var(--charcoal);
+        }
+
+        .party-role {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+        }
+
+        /* ============================================
+           SCHEDULE
+           ============================================ */
+        .schedule-list {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .schedule-item {
+            display: flex;
+            gap: 2rem;
+            padding: 2rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            align-items: baseline;
+            transition: var(--transition-smooth);
+        }
+
+        .schedule-item:hover {
+            padding-left: 1rem;
+            background: var(--gold-light);
+        }
+
+        .schedule-time {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            min-width: 100px;
+            font-weight: 500;
+        }
+
+        .schedule-details h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.25rem;
+            color: var(--charcoal);
+        }
+
+        .schedule-details p {
+            font-size: 0.85rem;
+            color: rgba(45, 45, 45, 0.7);
+            font-weight: 300;
+        }
+
+        /* ============================================
+           VENUE & MAP
+           ============================================ */
+        .venue-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .venue-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .venue-info p {
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            color: rgba(45, 45, 45, 0.8);
+            line-height: 1.9;
+        }
+
+        .venue-address {
+            font-style: normal;
+            margin-bottom: 2rem;
+            padding-left: 1.5rem;
+            border-left: 2px solid var(--gold);
+        }
+
+        .venue-address p {
+            margin-bottom: 0.25rem;
+            font-weight: 400;
+        }
+
+        .directions-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2.5rem;
+            background: var(--burgundy);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            border: 1px solid var(--burgundy);
+            transition: var(--transition-smooth);
+        }
+
+        .directions-btn:hover {
+            background: transparent;
+            color: var(--burgundy);
+        }
+
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: var(--charcoal);
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(45,45,45,0.95), rgba(45,45,45,0.8)), url('https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?w=800&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+
+        .map-placeholder svg {
+            width: 40px;
+            height: 40px;
+            stroke: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .map-placeholder span {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(252, 250, 248, 0.7);
+        }
+
+        /* ============================================
+           FAQ ACCORDION
+           ============================================ */
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 1.75rem 0;
+            background: none;
+            border: none;
+            text-align: left;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--charcoal);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: var(--burgundy);
+        }
+
+        .faq-icon {
+            width: 24px;
+            height: 24px;
+            position: relative;
+            flex-shrink: 0;
+            margin-left: 1rem;
+        }
+
+        .faq-icon::before,
+        .faq-icon::after {
+            content: '';
+            position: absolute;
+            background: var(--gold);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-icon::before {
+            width: 100%;
+            height: 1px;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+        }
+
+        .faq-icon::after {
+            width: 1px;
+            height: 100%;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+        }
+
+        .faq-item.active .faq-icon::after {
+            transform: translateX(-50%) rotate(90deg);
+            opacity: 0;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0, 1, 0, 1), padding 0.5s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding-bottom: 1.75rem;
+        }
+
+        .faq-answer p {
+            font-size: 0.9rem;
+            line-height: 1.9;
+            color: rgba(45, 45, 45, 0.8);
+            font-weight: 300;
+            padding-right: 2rem;
+        }
+
+        /* ============================================
+           RSVP FORM
+           ============================================ */
+        .rsvp-section {
+            background: linear-gradient(to bottom, var(--cream), rgba(128, 0, 32, 0.03));
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .rsvp-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 3rem;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 20px 60px rgba(45, 45, 45, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.75rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--charcoal);
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(45, 45, 45, 0.15);
+            background: var(--cream);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: var(--charcoal);
+            transition: var(--transition-smooth);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            background: var(--white);
+            box-shadow: 0 0 0 3px var(--gold-light);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .radio-item input[type="radio"] {
+            width: auto;
+            accent-color: var(--burgundy);
+        }
+
+        .radio-item label {
+            margin: 0;
+            font-size: 0.8rem;
+            text-transform: none;
+            letter-spacing: normal;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--burgundy);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            border: 2px solid var(--burgundy);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: transparent;
+            color: var(--burgundy);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--charcoal);
+            color: rgba(252, 250, 248, 0.6);
+        }
+
+        .footer-names {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            font-weight: 300;
+        }
+
+        /* ============================================
+           SCROLL REVEAL ANIMATIONS
+           ============================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ============================================
+           RESPONSIVE DESIGN - MOBILE FIRST
+           ============================================ */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: var(--cream);
+                flex-direction: column;
+                padding: 6rem 2rem 2rem;
+                gap: 2rem;
+                transition: right 0.4s ease;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                color: var(--charcoal);
+                font-size: 0.85rem;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .mobile-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+                background: var(--charcoal);
+            }
+
+            .mobile-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .mobile-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+                background: var(--charcoal);
+            }
+
+            .hero-meta {
+                gap: 1.5rem;
+                padding: 1rem;
+            }
+
+            .meta-value {
+                font-size: 1.1rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                justify-content: flex-start;
+            }
+
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+                text-align: left !important;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            .venue-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .map-container {
+                height: 300px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .countdown-box {
+                min-width: 120px;
+                padding: 1.5rem 1rem;
+            }
+
+            .countdown-number {
+                font-size: 2.5rem;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+
+            .rsvp-form {
+                padding: 2rem 1.5rem;
+            }
+
+            .party-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-names {
+                font-size: 2.5rem;
+            }
+
+            .party-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .schedule-item {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .schedule-time {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">Emma & Lucas</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#story">Our Story</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#venue">Travel</a></li>
+                <li><a href="#faq">Q&A</a></li>
+                <li><a href="#rsvp">RSVP</a></li>
+            </ul>
+            <div class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-label">Save the Date</span>
+            <h1 class="hero-names">
+                Emma
+                <span>&</span>
+                Lucas
+            </h1>
+            
+            <!-- F-Pattern Critical Information Strip -->
+            <div class="hero-meta">
+                <div class="meta-item">
+                    <div class="meta-label">Date</div>
+                    <div class="meta-value">June 14, 2026</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Time</div>
+                    <div class="meta-value">Four O'Clock</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Location</div>
+                    <div class="meta-value">Château de Vaux</div>
+                </div>
+            </div>
+
+            <a href="#rsvp" class="hero-cta">Reserve Your Presence</a>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="countdown-section">
+        <div class="section-header reveal">
+            <span class="section-tag" style="color: var(--gold);">The Wait Is Nearly Over</span>
+            <h2 class="section-title" style="color: var(--cream);">Until We Say "I Do"</h2>
+        </div>
+        <div class="countdown-container reveal">
+            <div class="countdown-box">
+                <span class="countdown-number" id="days">00</span>
+                <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-box">
+                <span class="countdown-number" id="hours">00</span>
+                <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-box">
+                <span class="countdown-number" id="minutes">00</span>
+                <span class="countdown-label">Minutes</span>
+            </div>
+            <div class="countdown-box">
+                <span class="countdown-number" id="seconds">00</span>
+                <span class="countdown-label">Seconds</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR STORY / TIMELINE -->
+    <section class="section" id="story">
+        <div class="section-header reveal">
+            <span class="section-tag">Our Journey</span>
+            <h2 class="section-title">A Love Written in Time</h2>
+            <p class="section-subtitle">From a chance encounter to a lifetime promise, every chapter of our story has led us to this moment.</p>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">September 2018</span>
+                    <h3 class="timeline-title">The First Meeting</h3>
+                    <p class="timeline-text">A rainy Tuesday evening at a bookstore in the Marais. Lucas reached for the same copy of *The Great Gatsby* that Emma had been admiring. They spent three hours in the café next door, and the rest, as they say, is history.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item reveal reveal-delay-1">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">Summer 2019</span>
+                    <h3 class="timeline-title">The First Journey</h3>
+                    <p class="timeline-text">Three weeks driving through the Italian countryside. They discovered a shared love for Barolo wine, Renaissance art, and the quiet magic of golden hour in Tuscany.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item reveal reveal-delay-2">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">December 2022</span>
+                    <h3 class="timeline-title">Moving In Together</h3>
+                    <p class="timeline-text">A sun-drenched apartment overlooking the park. Mornings with coffee and crossword puzzles, evenings with jazz records and candlelight. Building a home, one memory at a time.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item reveal reveal-delay-3">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">October 2024</span>
+                    <h3 class="timeline-title">The Proposal</h3>
+                    <p class="timeline-text">At the very same vineyard where they had shared their first bottle of wine together. Lucas asked; Emma said yes. The sun set. The champagne flowed. Forever began.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WEDDING PARTY -->
+    <section class="section" style="background: linear-gradient(to bottom, transparent, var(--gold-light), transparent);">
+        <div class="section-header reveal">
+            <span class="section-tag">By Our Side</span>
+            <h2 class="section-title">The Wedding Party</h2>
+            <p class="section-subtitle">The beloved friends and family who will stand with us as we begin this new chapter.</p>
+        </div>
+        
+        <div class="party-grid">
+            <div class="party-card reveal">
+                <div class="party-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80" alt="Olivia Bennett">
+                    <div class="party-overlay">
+                        <p>"Emma has the kindest soul I know. I am honored to stand beside her."</p>
+                    </div>
+                </div>
+                <div class="party-info">
+                    <h4 class="party-name">Olivia Bennett</h4>
+                    <span class="party-role">Maid of Honor</span>
+                </div>
+            </div>
+            
+            <div class="party-card reveal reveal-delay-1">
+                <div class="party-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="James Whitmore">
+                    <div class="party-overlay">
+                        <p>"Lucas is a brother in every sense that matters. Today we celebrate love."</p>
+                    </div>
+                </div>
+                <div class="party-info">
+                    <h4 class="party-name">James Whitmore</h4>
+                    <span class="party-role">Best Man</span>
+                </div>
+            </div>
+            
+            <div class="party-card reveal reveal-delay-2">
+                <div class="party-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80" alt="Sophia Chen">
+                    <div class="party-overlay">
+                        <p>"From college roommates to lifelong friends. Cheers to forever!"</p>
+                    </div>
+                </div>
+                <div class="party-info">
+                    <h4 class="party-name">Sophia Chen</h4>
+                    <span class="party-role">Bridesmaid</span>
+                </div>
+            </div>
+            
+            <div class="party-card reveal reveal-delay-3">
+                <div class="party-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80" alt="Thomas Reid">
+                    <div class="party-overlay">
+                        <p>"Here's to love, laughter, and happily ever after."</p>
+                    </div>
+                </div>
+                <div class="party-info">
+                    <h4 class="party-name">Thomas Reid</h4>
+                    <span class="party-role">Groomsman</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="section" id="schedule">
+        <div class="section-header reveal">
+            <span class="section-tag">The Day Unfolds</span>
+            <h2 class="section-title">Wedding Schedule</h2>
+            <p class="section-subtitle">An intimate celebration designed to be savored, not rushed.</p>
+        </div>
+        
+        <div class="schedule-list reveal">
+            <div class="schedule-item">
+                <div class="schedule-time">3:30 PM</div>
+                <div class="schedule-details">
+                    <h4>Guest Arrival</h4>
+                    <p>Welcome cocktails and canapés in the garden. Please arrive promptly to be seated before the ceremony begins.</p>
+                </div>
+            </div>
+            
+            <div class="schedule-item">
+                <div class="schedule-time">4:00 PM</div>
+                <div class="schedule-details">
+                    <h4>The Ceremony</h4>
+                    <p>An intimate exchange of vows beneath the ancient oak tree, followed by a champagne recessional.</p>
+                </div>
+            </div>
+            
+            <div class="schedule-item">
+                <div class="schedule-time">5:00 PM</div>
+                <div class="schedule-details">
+                    <h4>Cocktail Hour</h4>
+                    <p>Classical guitar, signature cocktails, and passed hors d'oeuvres on the terrace overlooking the vineyards.</p>
+                </div>
+            </div>
+            
+            <div class="schedule-item">
+                <div class="schedule-time">6:30 PM</div>
+                <div class="schedule-details">
+                    <h4>Dinner Reception</h4>
+                    <p>A four-course seated dinner in the Grand Salle. Toasts, laughter, and the clinking of crystal.</p>
+                </div>
+            </div>
+            
+            <div class="schedule-item">
+                <div class="schedule-time">9:00 PM</div>
+                <div class="schedule-details">
+                    <h4>Dancing Until Midnight</h4>
+                    <p>The floor opens. From jazz standards to modern classics, celebrate under the stars and chandeliers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VENUE / TRAVEL -->
+    <section class="section" id="venue">
+        <div class="section-header reveal">
+            <span class="section-tag">Join Us</span>
+            <h2 class="section-title">The Venue</h2>
+            <p class="section-subtitle">A historic estate nestled in the rolling hills of Provence.</p>
+        </div>
+        
+        <div class="venue-grid reveal">
+            <div class="venue-info">
+                <h3>Château de Vaux</h3>
+                <p>Built in the 17th century and lovingly restored, the Château offers an atmosphere of timeless elegance. Surrounded by lavender fields and ancient vineyards, it provides the perfect backdrop for an unforgettable celebration.</p>
+                
+                <address class="venue-address">
+                    <p>Route de la Vallée 42</p>
+                    <p>84220 Roussillon</p>
+                    <p>Provence-Alpes-Côte d'Azur, France</p>
+                </address>
+                
+                <a href="https://maps.google.com/?q=Château+de+Vaux+Provence" target="_blank" class="directions-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    Get Directions
+                </a>
+            </div>
+            
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span>Interactive Map Loading</span>
+                    <p style="font-size: 0.75rem; margin-top: 0.5rem; opacity: 0.5; font-weight: 300;">Embed Google Maps iframe here</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+        <div class="section-header reveal">
+            <span class="section-tag">Questions Answered</span>
+            <h2 class="section-title">Guest Information</h2>
+            <p class="section-subtitle">Everything you need to know to prepare for the celebration.</p>
+        </div>
+        
+        <div class="faq-list reveal">
+            <div class="faq-item">
+                <button class="faq-question">
+                    What is the dress code?
+                    <span class="faq-icon"></span>
+                </button>
+                <div class="faq-answer">
+                    <p>We kindly request <strong>Cocktail Attire</strong> in warm, earthy tones. Think elegant linens, soft silks, and tailored suits. The ceremony will take place on grass, so we recommend block heels or wedges for ladies. As the evening cools, a light wrap or jacket is advisable.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    Can I bring a plus-one?
+                    <span class="faq-icon"></span>
+                </button>
+                <div class="faq-answer">
+                    <p>Due to the intimate nature of our venue, we can only accommodate those guests formally named on the invitation. Your RSVP card will indicate if a plus-one has been included. We appreciate your understanding.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    Are children welcome?
+                    <span class="faq-icon"></span>
+                </button>
+                <div class="faq-answer">
+                    <p>While we adore your little ones, this will be an adults-only celebration. We hope this gives parents the opportunity to enjoy a well-deserved evening of dining and dancing. Babysitting recommendations for the area are available upon request.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    What is the best way to travel to the venue?
+                    <span class="faq-icon"></span>
+                </button>
+                <div class="faq-answer">
+                    <p>The Château is a 45-minute drive from Avignon TGV station and 90 minutes from Marseille Provence Airport. We will be providing a shuttle service from select hotels in Avignon. Detailed transport information will be shared with confirmed guests two weeks prior to the event.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    When should I RSVP by?
+                    <span class="faq-icon"></span>
+                </button>
+                <div class="faq-answer">
+                    <p>Please confirm your attendance by <strong>April 15, 2026</strong>. This allows us to finalize catering, seating, and transportation arrangements. Late responses may not be accommodated due to venue constraints.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    Is there a gift registry?
+                    <span class="faq-icon"></span>
+                </button>
+                <div class="faq-answer">
+                    <p>Your presence is the greatest gift we could ask for. However, if you wish to honor us with a gesture, we have curated a small registry at <em>Liberty London</em> and are also accepting contributions toward our honeymoon in Japan. Links will be provided in your formal invitation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="section rsvp-section" id="rsvp">
+        <div class="section-header reveal">
+            <span class="section-tag">Please Respond</span>
+            <h2 class="section-title">Reserve Your Place</h2>
+            <p class="section-subtitle">We eagerly await your reply and hope you will join us in celebrating this joyous occasion.</p>
+        </div>
+        
+        <form class="rsvp-form reveal" id="rsvpForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Will You Be Attending?</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="attendingYes" name="attending" value="yes" required>
+                        <label for="attendingYes">Joyfully Accepts</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="attendingNo" name="attending" value="no">
+                        <label for="attendingNo">Regretfully Declines</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="guests">Number of Guests</label>
+                    <select id="guests" name="guests">
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dietary">Dietary Requirements</label>
+                    <select id="dietary" name="dietary">
+                        <option value="none">None</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                        <option value="gluten-free">Gluten-Free</option>
+                        <option value="other">Other (specify in notes)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="notes">A Note for the Couple</label>
+                <textarea id="notes" name="notes" rows="4" placeholder="Song requests, well wishes, or anything else we should know..."></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">Submit Response</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-names">Emma & Lucas</div>
+        <p class="footer-text">June 14, 2026 &nbsp;·&nbsp; Château de Vaux &nbsp;·&nbsp; Provence, France</p>
+        <p class="footer-text" style="margin-top: 1rem; opacity: 0.6; font-size: 0.75rem;">Crafted with love for our most cherished guests.</p>
+    </footer>
+
+    <script>
+        /* ============================================
+           NAVBAR SCROLL EFFECT
+           ============================================ */
+        const navbar = document.getElementById('navbar');
+        const navLinks = document.getElementById('navLinks');
+        const mobileToggle = document.getElementById('mobileToggle');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        /* Mobile Menu Toggle */
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        /* ============================================
+           COUNTDOWN TIMER
+           ============================================ */
+        const weddingDate = new Date('June 14, 2026 16:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        /* ============================================
+           INTERSECTION OBSERVER - SCROLL REVEAL
+           ============================================ */
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        /* ============================================
+           FAQ ACCORDION
+           ============================================ */
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Close all others (optional - for accordion behavior)
+                document.querySelectorAll('.faq-item').forEach(faq => {
+                    faq.classList.remove('active');
+                });
+                
+                // Toggle current
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        /* ============================================
+           RSVP FORM HANDLING
+           ============================================ */
+        document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const btn = e.target.querySelector('.submit-btn');
+            const originalText = btn.textContent;
+            
+            btn.textContent = 'Sending...';
+            btn.style.opacity = '0.7';
+            
+            // Simulate form submission
+            setTimeout(() => {
+                btn.textContent = 'Response Received With Gratitude';
+                btn.style.background = 'var(--gold)';
+                btn.style.borderColor = 'var(--gold)';
+                btn.style.color = 'var(--charcoal)';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                    btn.style.borderColor = '';
+                    btn.style.color = '';
+                    btn.style.opacity = '';
+                    e.target.reset();
+                }, 3000);
+            }, 1500);
+        });
+
+        /* ============================================
+           SMOOTH ANCHOR OFFSET FOR FIXED NAV
+           ============================================ */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80; // navbar height
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
